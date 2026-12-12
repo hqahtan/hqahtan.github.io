@@ -169,6 +169,16 @@ Hakim holds a PhD degree from the
 
     <footer>      
       <span>© 2026 Hakim Qahtan</span>
+      <span id="visits"></span>
+
+      <script>
+      fetch('https://hqahtan.goatcounter.com/counter/TOTAL.json')
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById('visits').textContent = d.count + ' visits';
+        })
+        .catch(() => {});   // if blocked, show nothing
+      </script>
       <span><img src="img/UU-logo.png", width = 120> </span>
       <span>Utrecht, NL</span>
     </footer>
